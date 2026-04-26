@@ -5,12 +5,16 @@ import Carrinho from "./components/Carrinho"
 
 function App() {
   return (
-    <div>
+    <>
       <Header />
-      <Hero />
-      <Produtos />
+
+      <main>
+        <Hero />
+        <Produtos />
+      </main>
+
       <Carrinho />
-    </div>
+    </>
   )
 }
 

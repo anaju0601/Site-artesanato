@@ -1,10 +1,18 @@
-import { createContext, useState } from "react"
+import { createContext, useState, useEffect } from "react"
 
 export const CarrinhoContext = createContext()
 
 export function CarrinhoProvider({ children }) {
-  const [carrinho, setCarrinho] = useState([])
+  const [carrinho, setCarrinho] = useState(() => {
+    const salvo = localStorage.getItem("carrinho")
+    return salvo ? JSON.parse(salvo) : []
+  })
+
   const [aberto, setAberto] = useState(false)
+
+  useEffect(() => {
+    localStorage.setItem("carrinho", JSON.stringify(carrinho))
+  }, [carrinho])
 
   function adicionarProduto(produto) {
     setCarrinho(prev => {

@@ -21,8 +21,8 @@ function Header() {
 
   return (
     <header style={{
-      padding: "20px 25px",
-      borderBottom: "1px solid #eee",
+      padding: "18px 25px",
+      borderBottom: "1px solid var(--cor-borda)",
       display: "flex",
       justifyContent: "space-between",
       alignItems: "center",
@@ -32,35 +32,40 @@ function Header() {
       backdropFilter: "blur(6px)",
       zIndex: 100
     }}>
+
+      {/* LOGO / NOME */}
       <h1 style={{
         margin: 0,
-        fontSize: "22px",
-        letterSpacing: "0.5px"
+        fontSize: "24px",
+        letterSpacing: "0.5px",
+        color: "var(--cor-primaria)",
+        fontFamily: "Playfair Display"
       }}>
-        Ateliê da Laura
+        Luna Whimsss
       </h1>
 
+      {/* CARRINHO */}
       <button
         onClick={() => setAberto(true)}
-        onMouseOver={(e) => {
-          e.currentTarget.style.transform = "scale(1.08)"
-        }}
-        onMouseOut={(e) => {
-          e.currentTarget.style.transform = "scale(1)"
-        }}
         style={{
           position: "relative",
-          width: "50px",
-          height: "50px",
+          width: "48px",
+          height: "48px",
           borderRadius: "50%",
           border: "none",
-          background: "linear-gradient(135deg, #D6A77A, #C4956A)",
+          background: "var(--cor-primaria)",
           cursor: "pointer",
           boxShadow: "0 6px 18px rgba(0,0,0,0.15)",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
           transition: "0.2s"
+        }}
+        onMouseOver={(e) => {
+          e.currentTarget.style.transform = "scale(1.08)"
+        }}
+        onMouseOut={(e) => {
+          e.currentTarget.style.transform = "scale(1)"
         }}
       >
         <img
@@ -69,7 +74,7 @@ function Header() {
           style={{
             width: "20px",
             height: "20px",
-            objectFit: "contain"
+            objectFit: "contain",
           }}
         />
 
@@ -96,6 +101,7 @@ function Header() {
           </span>
         )}
       </button>
+
     </header>
   )
 }

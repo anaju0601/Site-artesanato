@@ -1,4 +1,5 @@
 import { useEffect } from "react"
+import fundoHero from "../produtos/Fundo.png"
 
 function Hero() {
 
@@ -12,7 +13,6 @@ function Hero() {
     }
 
     window.addEventListener("scroll", handleScroll)
-
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
@@ -20,8 +20,8 @@ function Hero() {
     <section
       id="hero"
       style={{
-        height: "500px",
-        backgroundImage: "url('https://images.unsplash.com/photo-1519710164239-da123dc03ef4')",
+        height: "520px",
+        backgroundImage: `url(${fundoHero})`,
         backgroundSize: "cover",
         backgroundPosition: "center",
         display: "flex",
@@ -32,14 +32,16 @@ function Hero() {
         overflow: "hidden"
       }}
     >
-      
+
+      {/* OVERLAY */}
       <div style={{
         position: "absolute",
         width: "100%",
         height: "100%",
-        background: "rgba(0,0,0,0.3)"
+        background: "rgba(0,0,0,0.25)"
       }} />
 
+      {/* CONTEÚDO */}
       <div style={{
         position: "relative",
         color: "#fff",
@@ -48,12 +50,12 @@ function Hero() {
       }}>
 
         <h1 style={{
-          fontSize: "46px",
+          fontSize: "48px",
           marginBottom: "12px",
           textShadow: "0 5px 20px rgba(0,0,0,0.4)",
           animation: "fadeUp 0.8s ease"
         }}>
-          Peças artesanais únicas
+          Arte em cada detalhe
         </h1>
 
         <p style={{
@@ -62,34 +64,24 @@ function Hero() {
           textShadow: "0 3px 12px rgba(0,0,0,0.4)",
           animation: "fadeUp 1s ease"
         }}>
-          Feitas à mão com carinho
+          Peças artesanais únicas feitas à mão 💫
         </p>
 
         <button
+          className="botao"
           onClick={() => {
             document.getElementById("produtos").scrollIntoView({ behavior: "smooth" })
           }}
-          onMouseOver={(e) => {
-            e.target.style.transform = "scale(1.08)"
-          }}
-          onMouseOut={(e) => {
-            e.target.style.transform = "scale(1)"
-          }}
           style={{
-            background: "#D6A77A",
-            border: "none",
-            padding: "15px 38px",
+            padding: "14px 36px",
             borderRadius: "30px",
-            cursor: "pointer",
-            fontWeight: "bold",
             fontSize: "16px",
-            boxShadow: "0 10px 25px rgba(0,0,0,0.3)",
-            transition: "0.3s",
             animation: "fadeUp 1.2s ease"
           }}
         >
           Ver produtos
         </button>
+
       </div>
     </section>
   )

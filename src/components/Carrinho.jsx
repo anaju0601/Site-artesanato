@@ -12,6 +12,34 @@ function Carrinho() {
 
   const [visivel, setVisivel] = useState(false)
   const [animando, setAnimando] = useState(false)
+  const [nome, setNome] = useState("")
+  const [endereco, setEndereco] = useState("")
+
+  const botaoQtd = {
+    width: "28px",
+    height: "28px",
+    borderRadius: "6px",
+    border: "1px solid var(--cor-borda)",
+    background: "#fff",
+    cursor: "pointer",
+    fontWeight: "bold"
+  }
+
+  useEffect(() => {
+    const nomeSalvo = localStorage.getItem("nome")
+    const enderecoSalvo = localStorage.getItem("endereco")
+
+    if (nomeSalvo) setNome(nomeSalvo)
+    if (enderecoSalvo) setEndereco(enderecoSalvo)
+  }, [])
+
+  useEffect(() => {
+    localStorage.setItem("nome", nome)
+  }, [nome])
+
+  useEffect(() => {
+    localStorage.setItem("endereco", endereco)
+  }, [endereco])
 
   useEffect(() => {
     if (aberto) {
@@ -28,6 +56,33 @@ function Carrinho() {
     0
   )
 
+  const formatar = (valor) => valor.toFixed(2).replace(".", ",")
+
+  function finalizarPedido() {
+    if (carrinho.length === 0) return
+
+    if (!nome || !endereco) {
+      alert("Por favor, preencha nome e endereço")
+      return
+    }
+
+    let mensagem = "Olá! Quero fazer um pedido no Ateliê da Laura 😊\n\n"
+    mensagem += "🛍️ Pedido:\n"
+
+    carrinho.forEach(item => {
+      const subtotal = item.preco * item.quantidade
+      mensagem += `- ${item.nome} x${item.quantidade} → R$ ${formatar(subtotal)}\n`
+    })
+
+    mensagem += `\n💰 Total: R$ ${formatar(total)}\n\n`
+    mensagem += `📍 Nome: ${nome}\n`
+    mensagem += `📍 Endereço: ${endereco}\n\n`
+    mensagem += "Obrigado!"
+
+    const link = `https://wa.me/5511997010723?text=${encodeURIComponent(mensagem)}`
+    window.open(link, "_blank")
+  }
+
   if (!visivel) return null
 
   return (
@@ -36,10 +91,7 @@ function Carrinho() {
         onClick={() => setAberto(false)}
         style={{
           position: "fixed",
-          top: 0,
-          left: 0,
-          width: "100%",
-          height: "100%",
+          inset: 0,
           background: animando ? "rgba(0,0,0,0.4)" : "rgba(0,0,0,0)",
           transition: "0.3s",
           zIndex: 999
@@ -61,8 +113,10 @@ function Carrinho() {
         boxShadow: "-10px 0 30px rgba(0,0,0,0.15)"
       }}>
 
-        <div style={{ padding: "20px 20px 10px" }}>
-          <h2>🛒 Carrinho</h2>
+        <div style={{ padding: "20px" }}>
+          <h2 style={{ color: "var(--cor-primaria)" }}>
+            🛒 Seu Carrinho
+          </h2>
         </div>
 
         <div style={{
@@ -74,13 +128,12 @@ function Carrinho() {
             <p>Seu carrinho está vazio</p>
           ) : (
             carrinho.map(item => (
-              <div key={item.id} style={{
+              <div key={item.id} className="card" style={{
+                marginBottom: "12px",
                 display: "flex",
-                gap: "10px",
-                marginBottom: "15px",
-                padding: "10px",
-                borderRadius: "10px",
-                background: "#FAF9F7"
+                alignItems: "center",
+                gap: "12px",
+                padding: "12px"
               }}>
 
                 <img
@@ -90,64 +143,42 @@ function Carrinho() {
                     width: "60px",
                     height: "60px",
                     objectFit: "cover",
-                    borderRadius: "8px"
+                    borderRadius: "10px"
                   }}
                 />
 
                 <div style={{ flex: 1 }}>
                   <strong>{item.nome}</strong>
-                  <p style={{ margin: 0 }}>R$ {item.preco}</p>
+
+                  <p style={{ margin: 0 }}>
+                    R$ {formatar(item.preco)}
+                  </p>
 
                   <div style={{
                     display: "flex",
                     alignItems: "center",
-                    gap: "8px",
+                    gap: "6px",
                     marginTop: "6px"
                   }}>
-                    <button
-                      onClick={() => alterarQuantidade(item.id, -1)}
-                      style={{
-                        width: "28px",
-                        height: "28px",
-                        borderRadius: "50%",
-                        border: "none",
-                        background: "#eee",
-                        cursor: "pointer"
-                      }}
-                    >
-                      −
-                    </button>
-
+                    <button onClick={() => alterarQuantidade(item.id, -1)} style={botaoQtd}>−</button>
                     <span>{item.quantidade}</span>
-
-                    <button
-                      onClick={() => alterarQuantidade(item.id, 1)}
-                      style={{
-                        width: "28px",
-                        height: "28px",
-                        borderRadius: "50%",
-                        border: "none",
-                        background: "#D6A77A",
-                        color: "#fff",
-                        cursor: "pointer"
-                      }}
-                    >
-                      +
-                    </button>
+                    <button onClick={() => alterarQuantidade(item.id, 1)} style={botaoQtd}>+</button>
                   </div>
                 </div>
 
                 <button
                   onClick={() => removerProduto(item.id)}
                   style={{
-                    background: "transparent",
                     border: "none",
+                    background: "transparent",
+                    fontSize: "18px",
                     cursor: "pointer",
-                    color: "red"
+                    color: "#999"
                   }}
                 >
                   ✕
                 </button>
+
               </div>
             ))
           )}
@@ -155,23 +186,27 @@ function Carrinho() {
 
         <div style={{
           padding: "15px 20px",
-          borderTop: "1px solid #eee",
-          background: "#fff"
+          borderTop: "1px solid var(--cor-borda)"
         }}>
-          <h3>Total: R$ {total}</h3>
+          <input
+            type="text"
+            placeholder="Seu nome"
+            value={nome}
+            onChange={(e) => setNome(e.target.value)}
+            className="input"
+          />
 
-          <button
-            style={{
-              background: "#25D366",
-              color: "#fff",
-              width: "100%",
-              padding: "12px",
-              borderRadius: "10px",
-              border: "none",
-              fontWeight: "bold",
-              cursor: "pointer"
-            }}
-          >
+          <input
+            type="text"
+            placeholder="Endereço para entrega"
+            value={endereco}
+            onChange={(e) => setEndereco(e.target.value)}
+            className="input"
+          />
+
+          <h3>Total: R$ {formatar(total)}</h3>
+
+          <button className="botao" onClick={finalizarPedido}>
             Finalizar no WhatsApp
           </button>
         </div>

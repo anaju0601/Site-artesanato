@@ -1,4 +1,4 @@
-import { CarrinhoContext } from "../context/CarrinhoContext"
+import { CarrinhoContext } from "../context/CarrinhoContext.jsx"
 import { useState, useContext, useEffect, useRef } from "react"
 import ModalProduto from "../components/ModalProduto"
 
@@ -36,6 +36,8 @@ function Produtos() {
     { id: 5, nome: "Capa de Isqueiro", preco: 22, imagem: capaImg }
   ]
 
+  const formatar = (valor) => valor.toFixed(2).replace(".", ",")
+
   return (
     <div
       ref={ref}
@@ -57,37 +59,24 @@ function Produtos() {
         gap: "25px"
       }}>
         {produtos.map((prod, index) => (
+          
           <div
             key={prod.id}
+            className="card"
             onClick={() => setProdutoSelecionado(prod)}
-            onMouseOver={(e) => {
-              e.currentTarget.style.transform = "translateY(-6px)"
-              e.currentTarget.style.boxShadow = "0 18px 35px rgba(0,0,0,0.12)"
-              e.currentTarget.querySelector("img").style.transform = "scale(1.08)"
-            }}
-            onMouseOut={(e) => {
-              e.currentTarget.style.transform = "translateY(0)"
-              e.currentTarget.style.boxShadow = "0 10px 25px rgba(0,0,0,0.08)"
-              e.currentTarget.querySelector("img").style.transform = "scale(1)"
-            }}
             style={{
-              border: "1px solid #eee",
-              padding: "15px",
-              borderRadius: "14px",
               cursor: "pointer",
-              transition: "0.3s",
-              boxShadow: "0 10px 25px rgba(0,0,0,0.08)",
-              background: "#fff",
               animation: `fadeUp 0.6s ease ${index * 0.1}s`,
               animationFillMode: "both"
             }}
           >
+
             <div style={{
               height: "190px",
               borderRadius: "12px",
               overflow: "hidden",
               marginBottom: "12px",
-              background: "#F5F5F0"
+              background: "#F5F2EF"
             }}>
               <img
                 src={prod.imagem}
@@ -101,41 +90,35 @@ function Produtos() {
               />
             </div>
 
-            <h3 style={{ marginBottom: "6px" }}>{prod.nome}</h3>
+            <h3 style={{ marginBottom: "6px" }}>
+              {prod.nome}
+            </h3>
 
             <p style={{
               color: "#666",
               marginBottom: "14px",
               fontSize: "15px"
             }}>
-              R$ {prod.preco}
+              R$ {formatar(prod.preco)}
             </p>
 
             <button
-                onClick={(e) => {
-                    e.stopPropagation()
+              className="botao"
+              onClick={(e) => {
+                e.stopPropagation()
 
-                    e.currentTarget.style.transform = "scale(0.9)"
+                e.currentTarget.style.transform = "scale(0.9)"
 
-                    setTimeout(() => {
-                    e.currentTarget.style.transform = "scale(1)"
-                    }, 100)
+                setTimeout(() => {
+                  e.currentTarget.style.transform = "scale(1)"
+                }, 100)
 
-                    adicionarProduto(prod)
-                }}
-                style={{
-                    background: "linear-gradient(135deg, #D6A77A, #C4956A)",
-                    border: "none",
-                    padding: "11px",
-                    width: "100%",
-                    borderRadius: "10px",
-                    cursor: "pointer",
-                    fontWeight: "bold",
-                    transition: "0.2s"
-                }}
-                >
-                Adicionar
+                adicionarProduto(prod)
+              }}
+            >
+              Adicionar
             </button>
+
           </div>
         ))}
       </div>

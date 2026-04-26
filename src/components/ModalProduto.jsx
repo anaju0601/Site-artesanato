@@ -1,89 +1,108 @@
+import { createPortal } from "react-dom"
+
 function ModalProduto({ produto, fechar, adicionar }) {
   if (!produto) return null
 
+  const formatar = (valor) => valor.toFixed(2).replace(".", ",")
+
   function comprarAgora() {
-    const mensagem = `Olá! Quero comprar:\n\n- ${produto.nome} (R$ ${produto.preco})`
+    const mensagem = `Olá! Quero comprar:\n\n- ${produto.nome} (R$ ${formatar(produto.preco)})`
     const link = `https://wa.me/5511997010723?text=${encodeURIComponent(mensagem)}`
     window.open(link, "_blank")
   }
 
-  return (
+  return createPortal(
     <div
       onClick={fechar}
       style={{
         position: "fixed",
-        top: 0,
-        left: 0,
-        width: "100%",
-        height: "100%",
-        background: "rgba(0,0,0,0.4)",
+        inset: 0,
+        background: "rgba(0,0,0,0.45)",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        zIndex: 1000
+        zIndex: 9999,
+        backdropFilter: "blur(4px)",
+        padding: "20px"
       }}
     >
       <div
         onClick={(e) => e.stopPropagation()}
         style={{
+          width: "820px",
+          maxWidth: "100%",
+          maxHeight: "90vh",
+          overflowY: "auto",
+          display: "grid",
+          gridTemplateColumns: "1fr 1fr",
           background: "#fff",
-          borderRadius: "16px",
-          width: "750px",
-          maxWidth: "95%",
-          display: "flex",
-          overflow: "hidden",
-          boxShadow: "0 20px 50px rgba(0,0,0,0.2)",
+          borderRadius: "18px",
+          boxShadow: "0 30px 80px rgba(0,0,0,0.2)",
           animation: "fadeIn 0.3s ease"
         }}
       >
 
+        {/* IMAGEM */}
         <div style={{
-          flex: 1,
-          position: "relative",
-          background: "#F5F5F0"
+          background: "#F5F2EF",
+          padding: "30px",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center"
         }}>
-          <img
-            src={produto.imagem}
-            alt={produto.nome}
-            style={{
-              width: "100%",
-              height: "100%",
-              objectFit: "cover"
-            }}
-          />
-
-          <span style={{
-            position: "absolute",
-            top: "15px",
-            left: "15px",
-            background: "#D6A77A",
-            color: "#fff",
-            padding: "5px 10px",
-            borderRadius: "8px",
-            fontSize: "12px",
-            fontWeight: "bold"
+          <div style={{
+            width: "100%",
+            maxWidth: "300px",
+            height: "400px",
+            borderRadius: "16px",
+            overflow: "hidden",
+            position: "relative",
+            boxShadow: "0 10px 30px rgba(0,0,0,0.1)"
           }}>
-            Feito à mão
-          </span>
+            <img
+              src={produto.imagem}
+              alt={produto.nome}
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "cover"
+              }}
+            />
+
+            <span style={{
+              position: "absolute",
+              top: "12px",
+              left: "12px",
+              background: "var(--cor-primaria)",
+              color: "#fff",
+              padding: "6px 10px",
+              borderRadius: "8px",
+              fontSize: "12px",
+              fontWeight: "bold"
+            }}>
+              Feito à mão
+            </span>
+          </div>
         </div>
 
+        {/* INFO */}
         <div style={{
-          flex: 1,
-          padding: "30px",
+          padding: "32px",
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between"
         }}>
           
           <div>
-            <h2 style={{ marginTop: 0 }}>
+            <h2 style={{ margin: 0, fontSize: "26px" }}>
               {produto.nome}
             </h2>
 
             <p style={{
               color: "#666",
               lineHeight: "1.6",
-              marginTop: "10px"
+              marginTop: "12px",
+              fontSize: "15px"
             }}>
               Peça artesanal feita à mão com muito carinho. Cada detalhe é único,
               trazendo exclusividade e personalidade para o seu dia a dia.
@@ -91,49 +110,42 @@ function ModalProduto({ produto, fechar, adicionar }) {
 
             <h2 style={{
               marginTop: "20px",
-              color: "#333"
+              color: "var(--cor-primaria)",
+              fontSize: "26px",
+              fontWeight: "600"
             }}>
-              R$ {produto.preco}
+              R$ {formatar(produto.preco)}
             </h2>
           </div>
 
-          <div>
+          {/* BOTÕES */}
+          <div style={{ marginTop: "25px" }}>
 
             <button
               onClick={comprarAgora}
-              onMouseOver={(e) => e.target.style.opacity = 0.9}
-              onMouseOut={(e) => e.target.style.opacity = 1}
               style={{
+                width: "100%",
+                padding: "12px",
+                borderRadius: "12px",
+                border: "none",
                 background: "#25D366",
                 color: "#fff",
-                border: "none",
-                padding: "14px",
-                width: "100%",
-                borderRadius: "10px",
-                cursor: "pointer",
                 fontWeight: "bold",
-                marginBottom: "10px",
-                fontSize: "16px",
-                boxShadow: "0 5px 15px rgba(37,211,102,0.4)"
+                fontSize: "14px",
+                cursor: "pointer",
+                marginBottom: "10px"
               }}
             >
               Comprar agora
             </button>
 
             <button
+              className="botao"
               onClick={() => adicionar(produto)}
-              onMouseOver={(e) => e.target.style.opacity = 0.85}
-              onMouseOut={(e) => e.target.style.opacity = 1}
               style={{
-                background: "#D6A77A",
-                border: "none",
-                padding: "14px",
                 width: "100%",
-                borderRadius: "10px",
-                cursor: "pointer",
-                fontWeight: "bold",
-                marginBottom: "10px",
-                transition: "0.3s"
+                borderRadius: "12px",
+                marginBottom: "10px"
               }}
             >
               Adicionar ao carrinho
@@ -142,20 +154,24 @@ function ModalProduto({ produto, fechar, adicionar }) {
             <button
               onClick={fechar}
               style={{
-                background: "transparent",
-                border: "1px solid #ccc",
-                padding: "12px",
                 width: "100%",
-                borderRadius: "10px",
-                cursor: "pointer"
+                padding: "12px",
+                borderRadius: "12px",
+                border: "1px solid var(--cor-borda)",
+                background: "transparent",
+                cursor: "pointer",
+                fontSize: "14px"
               }}
             >
               Fechar
             </button>
+
           </div>
         </div>
+
       </div>
-    </div>
+    </div>,
+    document.body
   )
 }
 
